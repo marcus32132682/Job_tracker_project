@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Tracker Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .form-container, .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 12px;
+            width: 60%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+        select {
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Applications</h1>
+
+    <div class="form-container">
+        <h2>Add New Application</h2>
+        <form action="/ui/create" method="post">
+            <input type="text" name="company" placeholder="Company" required>
+            <input type="text" name="role" placeholder="Role" required>
+            <input type="text" name="status" placeholder="Status" required>
+            <input type="date" name="date_applied" required>
+            <input type="text" name="notes" placeholder="Notes">
+            <input type="hidden" name="email" value="{{ user.email }}">
+            <button type="submit">Create</button>
+        </form>
+    </div>
+
+    <div class="form-container">
+    <h2>Filter Applications</h2>
+    <form action="/ui/filter" method="get">
+        <select name="status">
+            <option value="">All</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <input type="hidden" name="email" value="{{ user.email }}">
+        <button type="submit">Filter</button>
+    </form>
+</div>
+
+    {% for app in applications %}
+        <div class="card">
+            <h3>{{ app.company }}</h3>
+            <p><strong>Role:</strong> {{ app.role }}</p>
+            <p class="status"><strong>Status:</strong> {{ app.status }}</p>
+            <p><strong>Notes:</strong> {{ app.notes }}</p>
+
+            <div class="actions">
+                <form action="/ui/edit/{{ app.id }}" method="get">
+                    <button type="submit">Edit</button>
+                </form>
+
+                <form action="/ui/delete/{{ app.id }}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+</body>
+</html>
